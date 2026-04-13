@@ -1,0 +1,18 @@
+[Unit]
+Description=Recommendation Worker (Kafka consumer)
+After=network.target
+
+[Service]
+User=ec2-user
+Group=ec2-user
+Environment=APP_HOME=/opt/recommendation
+# EnvironmentFile=-/etc/default/recommendation
+ExecStart=/opt/recommendation/bin/start_worker.sh
+Restart=on-failure
+RestartSec=5s
+
+StandardOutput=journal
+StandardError=inherit
+
+[Install]
+WantedBy=multi-user.target

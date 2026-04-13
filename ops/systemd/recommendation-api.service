@@ -1,0 +1,27 @@
+[Unit]
+Description=Recommendation API (FastAPI + Uvicorn)
+After=network.target
+
+[Service]
+# Run as an unprivileged user in production; adjust as necessary (e.g., 'ec2-user' or 'www-data')
+User=ec2-user
+Group=ec2-user
+
+# Optionally set APP_HOME in the systemd EnvironmentFile or here
+Environment=APP_HOME=/opt/recommendation
+# Load additional environment vars from a file (optional): /etc/default/recommendation
+# EnvironmentFile=-/etc/default/recommendation
+
+# Do not daemonize; keep the process in foreground so systemd captures stdout/stderr
+ExecStart=/opt/recommendation/bin/start_api.sh
+
+# Restart on failure to provide basic resilience
+Restart=on-failure
+RestartSec=5s
+
+# Let journald capture stdout/stderr
+StandardOutput=journal
+StandardError=inherit
+
+[Install]
+WantedBy=multi-user.target
